@@ -1,23 +1,36 @@
+import { motion } from "framer-motion";
+import "./ResumeUpload.css";
+
 function ResumeUpload() {
   return (
-    <div style={{ padding: "50px", textAlign: "center" }}>
-      <h1>AI Resume Analyzer</h1>
+    <div className="container">
+      <motion.div
+        className="card"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <h1 className="title">AI Resume Analyzer</h1>
 
-      <input type="file" accept=".pdf" />
+        <p className="subtitle">
+          Upload your resume and compare it with any job description.
+        </p>
 
-      <br />
-      <br />
+        <input
+          className="fileInput"
+          type="file"
+          accept=".pdf"
+        />
 
-      <textarea
-        placeholder="Paste Job Description Here..."
-        rows="10"
-        cols="60"
-      />
+        <textarea
+          className="textarea"
+          placeholder="Paste Job Description Here..."
+        />
 
-      <br />
-      <br />
-
-      <button>Analyze Resume</button>
+        <button className="button">
+          Analyze Resume
+        </button>
+      </motion.div>
     </div>
   );
 }
